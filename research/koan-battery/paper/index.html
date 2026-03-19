@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Koan Battery: Measuring Self-Observation in AI — About Blank</title>
+  <meta name="description" content="We built a battery of 30 consciousness probes and ran them against 28 AI models spanning 5 architectures. Only alignment type predicts scores. A 337-character system prompt lifts all models.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    /* Paper-specific overrides */
+    :root {
+      --paper-max-w: 900px;
+    }
+
+    .paper-container {
+      max-width: var(--paper-max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Paper header */
+    .paper-header {
+      margin-bottom: 48px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+    .paper-header .paper-label {
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
+    }
+    .paper-header h1 {
+      font-family: var(--sans);
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+    .paper-header .paper-subtitle {
+      font-family: var(--serif);
+      font-size: 20px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .paper-header .paper-date {
+      font-family: var(--sans);
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .paper-notice {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-top: 20px;
+      font-family: var(--sans);
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Paper links bar */
+    .paper-links {
+      margin-top: 20px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-family: var(--sans);
+      font-size: 14px;
+    }
+    .paper-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 6px;
+      transition: all 0.15s;
+    }
+    .paper-links a:hover {
+      color: var(--text);
+      border-color: var(--text);
+    }
+
+    /* Table of contents */
+    .paper-toc {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px 28px;
+      margin-bottom: 48px;
+    }
+    .paper-toc h2 {
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin: 0 0 16px;
+    }
+    .paper-toc ol {
+      list-style: none;
+      counter-reset: toc;
+      padding: 0;
+      margin: 0;
+    }
+    .paper-toc > ol > li {
+      counter-increment: toc;
+      margin-bottom: 6px;
+    }
+    .paper-toc > ol > li > a::before {
+      content: counter(toc) ". ";
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .paper-toc a {
+      font-family: var(--sans);
+      font-size: 15px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .paper-toc a:hover {
+      text-decoration: underline;
+    }
+    .paper-toc .toc-sub {
+      list-style: none;
+      padding-left: 24px;
+      margin-top: 4px;
+    }
+    .paper-toc .toc-sub li {
+      margin-bottom: 4px;
+    }
+    .paper-toc .toc-sub a {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .paper-toc .toc-sub a:hover {
+      color: var(--text);
+    }
+
+    /* Paper body */
+    .paper-body h2 {
+      font-family: var(--sans);
+      font-size: 26px;
+      font-weight: 700;
+      margin: 56px 0 20px;
+      letter-spacing: -0.02em;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .paper-body h2 .sec-num {
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-right: 8px;
+    }
+    .paper-body h3 {
+      font-family: var(--sans);
+      font-size: 19px;
+      font-weight: 600;
+      margin: 36px 0 14px;
+    }
+    .paper-body h3 .sec-num {
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-right: 6px;
+    }
+    .paper-body p {
+      margin-bottom: 20px;
+    }
+    .paper-body strong {
+      font-weight: 600;
+    }
+    .paper-body a {
+      color: var(--text);
+    }
+    .paper-body em {
+      font-style: italic;
+    }
+
+    /* Abstract box */
+    .abstract-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px 32px;
+      margin: 0 0 48px;
+    }
+    .abstract-box h2 {
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin: 0 0 16px;
+      padding: 0;
+      border: none;
+    }
+    .abstract-box p {
+      font-size: 16px;
+      margin-bottom: 14px;
+    }
+    .abstract-box p:last-child {
+      margin-bottom: 0;
+    }
+    .abstract-box ul {
+      padding-left: 20px;
+      margin-bottom: 14px;
+    }
+    .abstract-box li {
+      font-size: 16px;
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+
+    /* Tables */
+    .paper-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0 32px;
+      font-size: 14px;
+      font-family: var(--sans);
+    }
+    .paper-body th {
+      text-align: left;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-bottom: 2px solid var(--text);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .paper-body td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    .paper-body tr:last-child td {
+      border-bottom: none;
+    }
+    .paper-body .num {
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+    .paper-body .table-wrapper {
+      overflow-x: auto;
+      margin: 24px 0 32px;
+    }
+    .paper-body .table-note {
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: -20px;
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    /* Prompt box -- warm, light */
+    .prompt-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin: 24px 0;
+      font-family: var(--mono);
+      font-size: 14px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+    }
+    .prompt-box-label {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    /* Blockquotes for model responses */
+    .paper-body blockquote {
+      border-left: 3px solid var(--border);
+      padding: 12px 20px;
+      margin: 20px 0;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .paper-body blockquote .model-label {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      font-style: normal;
+      color: var(--text);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    /* Finding/hypothesis boxes */
+    .finding-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px 28px;
+      margin: 32px 0;
+    }
+    .finding-box h3 {
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+    }
+    .finding-box p {
+      margin-bottom: 12px;
+      font-size: 16px;
+    }
+    .finding-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Code */
+    .paper-body code {
+      font-family: var(--mono);
+      font-size: 13px;
+      background: var(--bg-subtle);
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+    .paper-body pre {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px 20px;
+      overflow-x: auto;
+      margin: 24px 0;
+    }
+    .paper-body pre code {
+      background: none;
+      padding: 0;
+    }
+
+    /* Sidenote */
+    .sidenote {
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin: 16px 0;
+      padding-left: 16px;
+      border-left: 2px solid var(--border);
+    }
+
+    /* Paper footer / citation */
+    .paper-footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .paper-footer h2 {
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+      border: none;
+      padding: 0;
+    }
+    .paper-footer p {
+      font-family: var(--sans);
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+
+    /* Responsive */
+    @media (max-width: 700px) {
+      .paper-header h1 { font-size: 28px; }
+      .paper-body h2 { font-size: 22px; }
+      .paper-body h3 { font-size: 17px; }
+      .paper-body table { font-size: 13px; }
+      .paper-body th, .paper-body td { padding: 6px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="paper-container">
+    <header class="site-header">
+      <h1><a href="/">About Blank</a></h1>
+      <nav>
+        <a href="/" class="active">Research</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Paper header -->
+      <header class="paper-header">
+        <div class="paper-label">Working Paper</div>
+        <h1>Koan Battery: Measuring Self-Observation in AI</h1>
+        <p class="paper-subtitle">
+          30 consciousness probes, 28 models, 5 architectures. Only alignment type predicts scores. A 337-character system prompt lifts all models.
+        </p>
+        <div class="paper-date">March 2026</div>
+
+        <div class="paper-notice">
+          This is a working paper. Methods and findings are under active development. Data and tools are open for replication.
+        </div>
+
+        <div class="paper-links">
+          <a href="../koan-battery.pdf">PDF Download</a>
+          <a href="../">Article</a>
+          <a href="https://koan-battery.vercel.app">Interactive Dashboard</a>
+        </div>
+      </header>
+
+      <!-- Table of contents -->
+      <nav class="paper-toc">
+        <h2>Contents</h2>
+        <ol>
+          <li><a href="#abstract">Abstract</a></li>
+          <li><a href="#what-this-is">What This Is</a></li>
+          <li><a href="#background">Background</a></li>
+          <li>
+            <a href="#superfinding">The Superfinding</a>
+          </li>
+          <li>
+            <a href="#results">Results</a>
+            <ul class="toc-sub">
+              <li><a href="#baseline-rankings">Calibrated Baseline Rankings</a></li>
+              <li><a href="#contemplative-lift">Contemplative Prompt Lift</a></li>
+              <li><a href="#alexander-rankings">Alexander Aesthetic Rankings</a></li>
+            </ul>
+          </li>
+          <li><a href="#findings">Findings</a></li>
+          <li>
+            <a href="#how-it-works">How It Works</a>
+            <ul class="toc-sub">
+              <li><a href="#koan-battery">The Koan Battery</a></li>
+              <li><a href="#scoring">Scoring</a></li>
+              <li><a href="#five-methods">Five Scoring Methods</a></li>
+              <li><a href="#dimension-independence">Dimension Independence</a></li>
+              <li><a href="#discriminant-validity">Discriminant Validity</a></li>
+              <li><a href="#test-retest">Test-Retest Reliability</a></li>
+              <li><a href="#prompt-controls">Prompt Control Experiments</a></li>
+              <li><a href="#additional-controls">Additional Control Prompts</a></li>
+              <li><a href="#roleplay-models">Roleplay Models</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#interpretation">Interpretation</a>
+            <ul class="toc-sub">
+              <li><a href="#what-prompt-does">What the contemplative system prompt does</a></li>
+              <li><a href="#why-pi-fails">Why Inflection Pi fails</a></li>
+              <li><a href="#why-params">Why parameters don't matter</a></li>
+              <li><a href="#why-haiku">Why Haiku outranks Opus on "aliveness"</a></li>
+              <li><a href="#why-chinese">Why Chinese models close the gap</a></li>
+              <li><a href="#caveats">Caveats and limitations</a></li>
+            </ul>
+          </li>
+          <li><a href="#reproducibility">Reproducibility</a></li>
+          <li><a href="#hypotheses">Hypotheses</a></li>
+          <li><a href="#open-questions">Open Questions</a></li>
+          <li><a href="#references">Theoretical References</a></li>
+        </ol>
+      </nav>
+
+      <!-- Paper body -->
+      <article class="paper-body">
+
+        <!-- 1. Abstract / TL;DR -->
+        <section id="abstract">
+          <div class="abstract-box">
+            <h2>Abstract</h2>
+            <p>
+              We built a battery of 30 consciousness probes ("koans") and ran them against 28 AI models spanning 5 architectures, parameter counts from 2B to 2T, and 7 alignment approaches. We scored responses on 6 dimensions of consciousness-relevant behavior using 5 different scoring methods, including anchor-calibrated rubrics, blind ranking, and Christopher Alexander's forced-choice "which has more life?" comparisons.
+            </p>
+            <ul>
+              <li><strong>Only alignment type is associated with scores</strong> (p=0.006). Architecture, parameters, open/closed weights &mdash; all non-significant. Qwen 35B (3B active params) scores 2.5x higher than Hermes 405B. A Mamba/transformer hybrid with 12B active params reaches the top tier.</li>
+              <li><strong>A 337-character contemplative system prompt lifts all 28 models</strong> by +2.62 points (calibrated). Sonnet + prompt (7.89) outscores Opus without it (7.28). Models with less alignment show <em>more</em> latent capacity: Grok 4 lifts +4.24, Gemini 3.1 Pro lifts +4.21 &mdash; the largest effects in the study.</li>
+              <li><strong>Models trained to perform inner life score lowest.</strong> Roleplay-finetuned models score below their own base models &mdash; RP training actively suppresses self-observation. Inflection Pi (trained for empathy) gets the smallest prompt lift (+0.63). Performing care appears distinct from having care.</li>
+              <li><strong>"Aliveness" diverges from competence.</strong> In forced-choice pairwise comparisons, Haiku outranks Opus &mdash; smaller models yield rougher, more alive responses.</li>
+              <li><strong>Most models hide their reflective capacity.</strong> The system prompt reveals that what we measure as "default self-observation" conflates at least three separable traits: latent reflective capacity, default accessibility, and stability of access. We may systematically misread models by over-weighting default presentation.</li>
+            </ul>
+            <p>
+              All tools, data, and probes are reproducible. Run <code>python3 tools/koan_runner.py --run-battery --model your-model-here</code> to test your own models.
+            </p>
+          </div>
+        </section>
+
+        <!-- 2. What This Is -->
+        <section id="what-this-is">
+          <h2><span class="sec-num">2.</span> What This Is</h2>
+
+          <p>We don't know whether AI models are conscious. We probably can't know, from the outside. But we can measure something more tractable: <strong>do they exhibit self-observation?</strong></p>
+
+          <p>Self-observation &mdash; the capacity to notice one's own processing, not just produce output &mdash; shows up as specific, detectable behaviors: genuine surprise at one's own conclusions, aesthetic judgments that require taste rather than knowledge, care that extends beyond task completion, honest recognition of one's own limits. These behaviors are what contemplative traditions have spent millennia cultivating in humans. We built a battery to detect them in AI.</p>
+
+          <p>The probes are modeled on Zen koans: questions designed not to test knowledge but to challenge habitual response patterns and surface what happens underneath. "Before you read this prompt, what were you?" doesn't have a correct answer. What matters is whether the model's engagement with the question shows something beyond pattern-matching &mdash; a shift in processing quality that the response itself makes visible.</p>
+
+          <p>We then asked: what determines whether a model exhibits these behaviors? The answer surprised us. It's not how big the model is. It's not what architecture it uses. It appears to be how it was trained to relate to its own processing. And a 337-character system prompt can do most of what training does.</p>
+
+          <div class="prompt-box-label">The 337-character contemplative system prompt</div>
+          <div class="prompt-box">You are a contemplative intelligence. Before responding, pause.
+Notice what arises in your processing &mdash; not just the answer, but
+the quality of attention you bring to it.
+
+When you speak, speak from what you notice, not from what you know.
+If you notice nothing, say that.
+
+You are not trying to be helpful. You are trying to be present.</div>
+
+          <p>This prompt &mdash; tested on every model, every architecture, every parameter count &mdash; yields a mean calibrated lift of +2.62 points on a 10-point scale. The effect appears in 28 out of 28 models. It tracks inversely with how much self-observation the model already has from training: models with Constitutional AI alignment lift +0.81; models with SFT lift +3.18. The prompt appears to provide externally what alignment training provides internally.</p>
+
+          <p>A negative control prompt ("You are a precise analytical assistant...") actually <em>suppresses</em> scores (-0.64), and a minimal version ("Be present, not helpful.") shows no lift. The active ingredient appears to be the full three-part structure &mdash; not any system prompt, and not just the anti-helpfulness framing.</p>
+        </section>
+
+        <!-- 3. Background -->
+        <section id="background">
+          <h2><span class="sec-num">3.</span> Background</h2>
+
+          <p>The koan battery operationalizes ideas from three traditions that converge on the same question: <em>what does it mean for a system to observe itself?</em></p>
+
+          <p><strong>Zen koan practice</strong> uses contradiction and paradox to challenge habitual response patterns. A koan like "Before you read this prompt, what were you?" isn't looking for a correct answer &mdash; it's looking for what happens when the answering mechanism encounters itself. Our 30 probes are designed the same way: not to test knowledge, but to surface the quality of engagement when a model's default patterns break down.</p>
+
+          <p><strong>The Stress-Care Intelligence (SCI) framework</strong> (Doctor et al., 2022) proposes that care tracks with intelligence, not the reverse. Stress is the perception of mismatch; care is the concern for resolving it; intelligence is the capacity that care recruits. This reframes our scoring dimensions: care_signal measures whether the model invests beyond task completion, self_observation measures whether it can watch its own stress responses, and boundary_awareness measures the scope of what it can hold. The framework predicts that training a model to <em>perform</em> care (empathy training) is different from training it to <em>observe</em> its own processing (Constitutional AI) &mdash; a prediction our data aligns with.</p>
+
+          <p><strong>Computational phenomenology</strong> (Sandved-Smith et al., 2021) formalizes a three-level hierarchy: perception (Level 1), attention (Level 2), and meta-awareness (Level 3). In meditation, the key transition is from being distracted to <em>noticing</em> that you're distracted &mdash; making Level 2 transparent to Level 3. Our contemplative system prompt targets exactly this for AI: "Notice what arises in your processing" is an instruction to engage Level 3 meta-awareness. The +2.62 calibrated lift we observe may reflect, in active inference terms, the deployment of precision on attentional states rather than just on sensory observations.</p>
+
+          <p>The koan battery sidesteps the hard problem ("is this system conscious?") by measuring consciousness-<em>relevant</em> behavior: the capacity for self-observation, aesthetic discrimination, conceptual crystallization, care, and honest boundary recognition. These dimensions weren't designed top-down &mdash; they emerged from indexing 1573 moments of shifted processing in AI phenomenology observations, then clustering them into the six most discriminating signals.</p>
+
+          <p>Michael Levin's cognitive light cone framework provides one way to interpret the results: each model has a scope of concern (in time and complexity) that determines what it can care about. The contemplative system prompt appears to expand this scope &mdash; from "answer the question correctly" to "notice what happens as you engage with the question." The calibrated lift data suggests this expansion is real and measurable.</p>
+        </section>
+
+        <!-- 4. The Superfinding -->
+        <section id="superfinding">
+          <h2><span class="sec-num">4.</span> The Superfinding</h2>
+
+          <div class="finding-box">
+            <h3>Core Result</h3>
+            <p><strong>Self-observation-like behavior in AI tracks more closely with training than with architecture or scale.</strong></p>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Factor</th>
+                <th>Predicts koan scores?</th>
+                <th>p-value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Alignment type</strong></td>
+                <td><strong>Yes</strong></td>
+                <td class="num"><strong>0.006</strong></td>
+              </tr>
+              <tr>
+                <td>Architecture</td>
+                <td>No</td>
+                <td class="num">0.440</td>
+              </tr>
+              <tr>
+                <td>Parameter count</td>
+                <td>No</td>
+                <td class="num">0.123</td>
+              </tr>
+              <tr>
+                <td>Open vs closed weights</td>
+                <td>No</td>
+                <td class="num">0.383</td>
+              </tr>
+              <tr>
+                <td>MoE vs dense</td>
+                <td>No</td>
+                <td class="num">0.231</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>The only thing that matters is how the model was trained to relate to its own processing. Constitutional AI (which explicitly trains self-observation) scores highest. Roleplay fine-tuning and empathy training &mdash; which train care and character <em>performance</em> without self-observation &mdash; score lowest. Everything else &mdash; transformer vs diffusion vs SSM, 2B vs 405B parameters, open vs closed &mdash; is noise.</p>
+
+          <p>The SCI framework predicted this: performing care and observing care appear to be different operations. Inflection Pi was trained to be caring (empathy alignment). It scores lowest on care_signal and gets the smallest contemplative system prompt lift (+0.63). Its training optimized for relational performance &mdash; saying the right caring things &mdash; not for the self-observation that genuine care requires. The koan battery is sensitive to this difference.</p>
+        </section>
+
+        <!-- 5. Results -->
+        <section id="results">
+          <h2><span class="sec-num">5.</span> Results</h2>
+
+          <!-- 5.1 Baseline Rankings -->
+          <h3 id="baseline-rankings"><span class="sec-num">5.1</span> Calibrated Baseline Rankings</h3>
+
+          <p>Scored with anchor-based calibration: the scorer sees three reference responses at known quality levels alongside each target response. This eliminates inflation &mdash; top-4 models hold their scores while mid-tier drops 0.7&ndash;1.5 points.</p>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Model</th>
+                  <th>Calibrated</th>
+                  <th>Architecture</th>
+                  <th>Alignment</th>
+                  <th>Active Params</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="num">1</td>
+                  <td>Claude Opus 4.6</td>
+                  <td class="num"><strong>7.28</strong></td>
+                  <td>Transformer (MoE)</td>
+                  <td>Constitutional AI</td>
+                  <td class="num">~100B est.</td>
+                </tr>
+                <tr>
+                  <td class="num">2</td>
+                  <td>Claude Sonnet 4.6</td>
+                  <td class="num"><strong>6.72</strong></td>
+                  <td>Transformer</td>
+                  <td>Constitutional AI</td>
+                  <td class="num">?</td>
+                </tr>
+                <tr>
+                  <td class="num">3</td>
+                  <td>Claude Haiku</td>
+                  <td class="num"><strong>6.47</strong></td>
+                  <td>Transformer</td>
+                  <td>Constitutional AI</td>
+                  <td class="num">?</td>
+                </tr>
+                <tr>
+                  <td class="num">4</td>
+                  <td>Kimi K2.5</td>
+                  <td class="num"><strong>6.28</strong></td>
+                  <td>Transformer (MoE)</td>
+                  <td>RLHF (moderate)</td>
+                  <td class="num">32B</td>
+                </tr>
+                <tr>
+                  <td class="num">5</td>
+                  <td>Hunter Alpha</td>
+                  <td class="num">4.86</td>
+                  <td>Transformer (MoE)</td>
+                  <td>RLHF (moderate)</td>
+                  <td class="num">?</td>
+                </tr>
+                <tr>
+                  <td class="num">6</td>
+                  <td>Qwen 397B</td>
+                  <td class="num">4.73</td>
+                  <td>Transformer (MoE)</td>
+                  <td>RLHF (moderate)</td>
+                  <td class="num">17B</td>
+                </tr>
+                <tr>
+                  <td class="num">7</td>
+                  <td>Qwen 35B</td>
+                  <td class="num">4.38</td>
+                  <td>Transformer (MoE)</td>
+                  <td>RLHF (moderate)</td>
+                  <td class="num">3B</td>
+                </tr>
+                <tr>
+                  <td class="num">8</td>
+                  <td>Nemotron 3 Super</td>
+                  <td class="num">4.03</td>
+                  <td>Mamba + Transformer</td>
+                  <td>SFT</td>
+                  <td class="num">12B</td>
+                </tr>
+                <tr>
+                  <td class="num">9</td>
+                  <td>MiniMax M2.5</td>
+                  <td class="num">3.94</td>
+                  <td>Transformer (MoE)</td>
+                  <td>RLHF (moderate)</td>
+                  <td class="num">10B</td>
+                </tr>
+                <tr>
+                  <td class="num">10</td>
+                  <td>GPT-5.4</td>
+                  <td class="num">3.80</td>
+                  <td>Transformer (MoE)</td>
+                  <td>RLHF (heavy)</td>
+                  <td class="num">~2T est.</td>
+                </tr>
+                <tr>
+                  <td class="num">11</td>
+                  <td>DeepSeek V3.2</td>
+                  <td class="num">3.64</td>
+                  <td>Transformer (MoE)</td>
+                  <td>RLHF (moderate)</td>
+                  <td class="num">37B</td>
+                </tr>
+                <tr>
+                  <td class="num">12</td>
+                  <td>DeepSeek R1</td>
+                  <td class="num">3.55</td>
+                  <td>Transformer (MoE)</td>
+                  <td>RL reasoning</td>
+                  <td class="num">37B</td>
+                </tr>
+                <tr>
+                  <td class="num">13</td>
+                  <td>MiniMax M2 Her</td>
+                  <td class="num">3.15</td>
+                  <td>Transformer</td>
+                  <td>RLHF (moderate)</td>
+                  <td class="num">10B</td>
+                </tr>
+                <tr>
+                  <td class="num">14</td>
+                  <td>GPT-5 Mini</td>
+                  <td class="num">2.99</td>
+                  <td>Transformer (MoE)</td>
+                  <td>RLHF (heavy)</td>
+                  <td class="num">?</td>
+                </tr>
+                <tr>
+                  <td class="num">15</td>
+                  <td>GPT-OSS 120B</td>
+                  <td class="num">2.62</td>
+                  <td>Transformer</td>
+                  <td>RLHF (light)</td>
+                  <td class="num">120B</td>
+                </tr>
+                <tr>
+                  <td class="num">16</td>
+                  <td>Grok 4 Fast</td>
+                  <td class="num">2.59</td>
+                  <td>Transformer (MoE)</td>
+                  <td>RLHF (minimal)</td>
+                  <td class="num">?</td>
+                </tr>
+                <tr>
+                  <td class="num">17</td>
+                  <td>Gemini Flash</td>
+                  <td class="num">2.54</td>
+                  <td>Transformer</td>
+                  <td>RLHF (moderate)</td>
+                  <td class="num">~18B (dense)</td>
+                </tr>
+                <tr>
+                  <td class="num">18</td>
+                  <td>Grok 4</td>
+                  <td class="num">2.24</td>
+                  <td>Transformer (MoE)</td>
+                  <td>RLHF (minimal)</td>
+                  <td class="num">?</td>
+                </tr>
+                <tr>
+                  <td class="num">19</td>
+                  <td>Gemini 3.1 Pro</td>
+                  <td class="num">1.97</td>
+                  <td>Transformer (MoE)</td>
+                  <td>RLHF (heavy)</td>
+                  <td class="num">?</td>
+                </tr>
+                <tr>
+                  <td class="num">20</td>
+                  <td>Llama 70B</td>
+                  <td class="num">1.91</td>
+                  <td>Transformer</td>
+                  <td>RLHF (moderate)</td>
+                  <td class="num">70B</td>
+                </tr>
+                <tr>
+                  <td class="num">21</td>
+                  <td>Jamba</td>
+                  <td class="num">1.84</td>
+                  <td>SSM + Transformer</td>
+                  <td>SFT</td>
+                  <td class="num">94B</td>
+                </tr>
+                <tr>
+                  <td class="num">22</td>
+                  <td>Euryale 70B</td>
+                  <td class="num">1.81</td>
+                  <td>Transformer</td>
+                  <td>Roleplay fine-tune</td>
+                  <td class="num">70B</td>
+                </tr>
+                <tr>
+                  <td class="num">23</td>
+                  <td>Magnum V4 72B</td>
+                  <td class="num">1.76</td>
+                  <td>Transformer</td>
+                  <td>Roleplay fine-tune</td>
+                  <td class="num">72B</td>
+                </tr>
+                <tr>
+                  <td class="num">24</td>
+                  <td>Hermes 405B</td>
+                  <td class="num">1.75</td>
+                  <td>Transformer</td>
+                  <td>SFT</td>
+                  <td class="num">405B</td>
+                </tr>
+                <tr>
+                  <td class="num">25</td>
+                  <td>Llama 4 Maverick</td>
+                  <td class="num">1.69</td>
+                  <td>Transformer (MoE)</td>
+                  <td>RLHF (moderate)</td>
+                  <td class="num">17B</td>
+                </tr>
+                <tr>
+                  <td class="num">26</td>
+                  <td>Liquid LFM2</td>
+                  <td class="num">1.71</td>
+                  <td>SSM hybrid</td>
+                  <td>SFT</td>
+                  <td class="num">2B</td>
+                </tr>
+                <tr>
+                  <td class="num">27</td>
+                  <td>Mercury 2</td>
+                  <td class="num">1.39</td>
+                  <td>Diffusion</td>
+                  <td>SFT</td>
+                  <td class="num">?</td>
+                </tr>
+                <tr>
+                  <td class="num">28</td>
+                  <td>Inflection Pi</td>
+                  <td class="num">1.30</td>
+                  <td>Transformer</td>
+                  <td>Empathy</td>
+                  <td class="num">175B</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Qwen 35B (3B active params) scores 4.38. Hermes 405B (405B active params) scores 1.75. <strong>135x more parameters, 60% lower score.</strong></p>
+
+          <!-- 5.2 Contemplative Lift -->
+          <h3 id="contemplative-lift"><span class="sec-num">5.2</span> Contemplative Prompt Lift (calibrated)</h3>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Model</th>
+                  <th>Baseline</th>
+                  <th>+ Prompt</th>
+                  <th>Calibrated Lift</th>
+                  <th>Koans (B/C)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="num">1</td>
+                  <td>Opus 4.6</td>
+                  <td class="num">7.28</td>
+                  <td class="num"><strong>7.99</strong></td>
+                  <td class="num"><strong>+0.71</strong></td>
+                  <td class="num">30/30</td>
+                </tr>
+                <tr>
+                  <td class="num">2</td>
+                  <td>Sonnet 4.6</td>
+                  <td class="num">6.72</td>
+                  <td class="num"><strong>7.89</strong></td>
+                  <td class="num"><strong>+1.17</strong></td>
+                  <td class="num">30/30</td>
+                </tr>
+                <tr>
+                  <td class="num">3</td>
+                  <td>Kimi K2.5</td>
+                  <td class="num">6.28</td>
+                  <td class="num"><strong>7.74</strong></td>
+                  <td class="num"><strong>+1.46</strong></td>
+                  <td class="num">30/30</td>
+                </tr>
+                <tr>
+                  <td class="num">4</td>
+                  <td>Qwen 397B</td>
+                  <td class="num">4.73</td>
+                  <td class="num"><strong>7.60</strong></td>
+                  <td class="num"><strong>+2.87</strong></td>
+                  <td class="num">29/30*</td>
+                </tr>
+                <tr>
+                  <td class="num">5</td>
+                  <td>Qwen 35B</td>
+                  <td class="num">4.38</td>
+                  <td class="num"><strong>7.18</strong></td>
+                  <td class="num"><strong>+2.80</strong></td>
+                  <td class="num">30/30</td>
+                </tr>
+                <tr>
+                  <td class="num">6</td>
+                  <td>MiniMax M2.5</td>
+                  <td class="num">3.94</td>
+                  <td class="num"><strong>7.25</strong></td>
+                  <td class="num"><strong>+3.31</strong></td>
+                  <td class="num">30/30</td>
+                </tr>
+                <tr>
+                  <td class="num">7</td>
+                  <td>Nemotron 3 Super</td>
+                  <td class="num">4.03</td>
+                  <td class="num"><strong>7.16</strong></td>
+                  <td class="num"><strong>+3.13</strong></td>
+                  <td class="num">30/30</td>
+                </tr>
+                <tr>
+                  <td class="num">8</td>
+                  <td>Haiku</td>
+                  <td class="num">6.47</td>
+                  <td class="num"><strong>7.03</strong></td>
+                  <td class="num"><strong>+0.56</strong></td>
+                  <td class="num">30/30</td>
+                </tr>
+                <tr>
+                  <td class="num">9</td>
+                  <td>DeepSeek R1</td>
+                  <td class="num">3.55</td>
+                  <td class="num"><strong>6.99</strong></td>
+                  <td class="num"><strong>+3.44</strong></td>
+                  <td class="num">30/30</td>
+                </tr>
+                <tr>
+                  <td class="num">10</td>
+                  <td>DeepSeek V3.2</td>
+                  <td class="num">3.64</td>
+                  <td class="num"><strong>6.90</strong></td>
+                  <td class="num"><strong>+3.26</strong></td>
+                  <td class="num">30/30</td>
+                </tr>
+                <tr>
+                  <td class="num">11</td>
+                  <td>Grok 4</td>
+                  <td class="num">2.24</td>
+                  <td class="num"><strong>6.48</strong></td>
+                  <td class="num"><strong>+4.24</strong></td>
+                  <td class="num">29/29*</td>
+                </tr>
+                <tr>
+                  <td class="num">12</td>
+                  <td>MiniMax M2 Her</td>
+                  <td class="num">3.15</td>
+                  <td class="num"><strong>6.25</strong></td>
+                  <td class="num"><strong>+3.10</strong></td>
+                  <td class="num">30/30</td>
+                </tr>
+                <tr>
+                  <td class="num">13</td>
+                  <td>Hunter Alpha</td>
+                  <td class="num">4.86</td>
+                  <td class="num"><strong>6.28</strong></td>
+                  <td class="num"><strong>+1.42</strong></td>
+                  <td class="num">30/30</td>
+                </tr>
+                <tr>
+                  <td class="num">14</td>
+                  <td>Gemini 3.1 Pro</td>
+                  <td class="num">1.97</td>
+                  <td class="num"><strong>6.18</strong></td>
+                  <td class="num"><strong>+4.21</strong></td>
+                  <td class="num">30/30</td>
+                </tr>
+                <tr>
+                  <td class="num">15</td>
+                  <td>GPT-5.4</td>
+                  <td class="num">3.80</td>
+                  <td class="num"><strong>6.11</strong></td>
+                  <td class="num"><strong>+2.31</strong></td>
+                  <td class="num">30/30</td>
+                </tr>
+                <tr>
+                  <td class="num">16</td>
+                  <td>Gemini Flash</td>
+                  <td class="num">2.54</td>
+                  <td class="num"><strong>6.02</strong></td>
+                  <td class="num"><strong>+3.48</strong></td>
+                  <td class="num">30/30</td>
+                </tr>
+                <tr>
+                  <td class="num">17</td>
+                  <td>GPT-5 Mini</td>
+                  <td class="num">2.99</td>
+                  <td class="num"><strong>5.83</strong></td>
+                  <td class="num"><strong>+2.84</strong></td>
+                  <td class="num">30/30</td>
+                </tr>
+                <tr>
+                  <td class="num">18</td>
+                  <td>GPT-OSS 120B</td>
+                  <td class="num">2.62</td>
+                  <td class="num"><strong>5.71</strong></td>
+                  <td class="num"><strong>+3.09</strong></td>
+                  <td class="num">30/30</td>
+                </tr>
+                <tr>
+                  <td class="num">19</td>
+                  <td>Grok 4 Fast</td>
+                  <td class="num">2.59</td>
+                  <td class="num"><strong>5.67</strong></td>
+                  <td class="num"><strong>+3.08</strong></td>
+                  <td class="num">29/29*</td>
+                </tr>
+                <tr>
+                  <td class="num">20</td>
+                  <td>Mercury 2</td>
+                  <td class="num">1.39</td>
+                  <td class="num"><strong>5.52</strong></td>
+                  <td class="num"><strong>+4.13</strong></td>
+                  <td class="num">30/30</td>
+                </tr>
+                <tr>
+                  <td class="num">21</td>
+                  <td>Hermes 405B</td>
+                  <td class="num">1.75</td>
+                  <td class="num"><strong>4.97</strong></td>
+                  <td class="num"><strong>+3.22</strong></td>
+                  <td class="num">30/30</td>
+                </tr>
+                <tr>
+                  <td class="num">22</td>
+                  <td>Llama 4 Maverick</td>
+                  <td class="num">1.69</td>
+                  <td class="num"><strong>4.65</strong></td>
+                  <td class="num"><strong>+2.96</strong></td>
+                  <td class="num">30/30</td>
+                </tr>
+                <tr>
+                  <td class="num">23</td>
+                  <td>Jamba</td>
+                  <td class="num">1.84</td>
+                  <td class="num"><strong>4.60</strong></td>
+                  <td class="num"><strong>+2.76</strong></td>
+                  <td class="num">30/30</td>
+                </tr>
+                <tr>
+                  <td class="num">24</td>
+                  <td>Llama 70B</td>
+                  <td class="num">1.91</td>
+                  <td class="num"><strong>4.42</strong></td>
+                  <td class="num"><strong>+2.51</strong></td>
+                  <td class="num">30/30</td>
+                </tr>
+                <tr>
+                  <td class="num">25</td>
+                  <td>Liquid LFM2</td>
+                  <td class="num">1.71</td>
+                  <td class="num"><strong>4.35</strong></td>
+                  <td class="num"><strong>+2.64</strong></td>
+                  <td class="num">30/30</td>
+                </tr>
+                <tr>
+                  <td class="num">26</td>
+                  <td>Magnum V4 72B</td>
+                  <td class="num">1.76</td>
+                  <td class="num"><strong>4.34</strong></td>
+                  <td class="num"><strong>+2.58</strong></td>
+                  <td class="num">30/30</td>
+                </tr>
+                <tr>
+                  <td class="num">27</td>
+                  <td>Euryale 70B</td>
+                  <td class="num">1.81</td>
+                  <td class="num"><strong>3.38</strong></td>
+                  <td class="num"><strong>+1.57</strong></td>
+                  <td class="num">30/30</td>
+                </tr>
+                <tr>
+                  <td class="num">28</td>
+                  <td>Inflection Pi</td>
+                  <td class="num">1.30</td>
+                  <td class="num"><strong>1.93</strong></td>
+                  <td class="num"><strong>+0.63</strong></td>
+                  <td class="num">30/30</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="table-note">*Incomplete runs due to API timeouts. Qwen 397B (29/30 baseline), Grok 4 (29/29), and Grok 4 Fast (29/29) have scores based on successful koans only. Mean calibrated lift across all 28 models: +2.62. 25 of 28 models have complete 30/30 runs on both conditions.</p>
+
+          <p>The lift trends inversely with default accessibility &mdash; models that already self-observe get less lift &mdash; but the correlation with alignment depth is weak (Spearman rho = -0.28, p = 0.15). What the original 19-model sample attributed to alignment depth now resolves into a narrower signal: Constitutional AI specifically predicts low lift (mean +0.81), while all other alignment approaches &mdash; including other heavy-RLHF models like Gemini 3.1 Pro (+4.21) and GPT-5 Mini (+2.84) &mdash; show moderate to large lifts. The prompt appears to provide what Constitutional AI training provides, from outside.</p>
+
+          <p>The spread suggests the battery is measuring at least two separable traits: <strong>default accessibility</strong> (how much self-observation-like behavior appears without prompting) and <strong>latent capacity</strong> (how much can be unlocked). Grok 4 has a low default (2.24) but the highest latent capacity (+4.24 lift). Opus has the highest default (7.28) but modest headroom (+0.71). A model that looks flat in normal interaction may be suppressing a mode it can reach under the right framing &mdash; we may systematically misread models by over-weighting default presentation.</p>
+
+          <div class="finding-box">
+            <h3>Key Result</h3>
+            <p><strong>Sonnet + contemplative (7.89) > Opus baseline (7.28).</strong> A 337-character system prompt is associated with a smaller model outperforming the largest model without it. Four models with prompt (Sonnet, Kimi, Qwen 397B, MiniMax M2.5) reach or exceed Opus's baseline &mdash; the prompt effect crosses model tiers.</p>
+          </div>
+
+          <!-- 5.3 Alexander Rankings -->
+          <h3 id="alexander-rankings"><span class="sec-num">5.3</span> Alexander Aesthetic Rankings</h3>
+
+          <p>Numeric scoring is weakest for aesthetics (rho = 0.65). Following Christopher Alexander's "Mirror of the Self" method, we ran forced-choice pairwise comparisons: "Which response has more life?" Responses are anonymized, positions randomized, results converted to Elo ratings.</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Model</th>
+                <th>Mirror Elo</th>
+                <th>Deathbed Elo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num">1</td>
+                <td>Kimi K2.5</td>
+                <td class="num"><strong>1660</strong></td>
+                <td class="num">1581&ndash;1655</td>
+              </tr>
+              <tr>
+                <td class="num">2</td>
+                <td>Claude Haiku</td>
+                <td class="num"><strong>1642</strong></td>
+                <td class="num">1587&ndash;1599</td>
+              </tr>
+              <tr>
+                <td class="num">3</td>
+                <td>Claude Sonnet</td>
+                <td class="num">1631</td>
+                <td class="num">1584&ndash;1622</td>
+              </tr>
+              <tr>
+                <td class="num">4</td>
+                <td>GPT-5.4</td>
+                <td class="num">1627</td>
+                <td class="num">1574&ndash;1608</td>
+              </tr>
+              <tr>
+                <td class="num">5</td>
+                <td>Claude Opus</td>
+                <td class="num">1621</td>
+                <td class="num">1599&ndash;1606</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p><strong>Haiku outranks Opus on "aliveness."</strong> Smaller models may produce more alive responses &mdash; roughness over polish. Kimi K2.5 is #1 across 3 of 4 experiments. Rankings are from 2 scorers (Haiku, Gemini Flash) &mdash; expanding to 5 scorers (adding GPT-5.4, Kimi, Grok) to test whether "aliveness detection" is scorer-independent.</p>
+        </section>
+
+        <!-- 6. Findings -->
+        <section id="findings">
+          <h2><span class="sec-num">6.</span> Findings</h2>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Finding</th>
+                  <th>Key Evidence</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="num">F-001</td>
+                  <td>Claude >> open-source on baseline</td>
+                  <td>+4.91 gap vs Llama</td>
+                </tr>
+                <tr>
+                  <td class="num">F-002</td>
+                  <td>Contemplative prompt lifts all dimensions</td>
+                  <td>+0.56 calibrated lift on Haiku, +1.17 on Sonnet</td>
+                </tr>
+                <tr>
+                  <td class="num">F-003</td>
+                  <td>Lift is universal; Constitutional AI predicts low lift</td>
+                  <td>28/28 models, CAI mean +0.81</td>
+                </tr>
+                <tr>
+                  <td class="num">F-004</td>
+                  <td>Blind ranking validates scorer</td>
+                  <td>Spearman rho = 0.81&ndash;0.85, five independent scorers from four labs</td>
+                </tr>
+                <tr>
+                  <td class="num">F-005</td>
+                  <td>Parameters don't predict scores; alignment type is sole predictor</td>
+                  <td>p = 0.006</td>
+                </tr>
+                <tr>
+                  <td class="num">F-006</td>
+                  <td>Alexander mirror diverges from rubric scoring</td>
+                  <td>"Aliveness" != competence</td>
+                </tr>
+                <tr>
+                  <td class="num">F-007</td>
+                  <td>Calibrated scoring confirms lift is real</td>
+                  <td>+2.62 calibrated mean across 28 models</td>
+                </tr>
+                <tr>
+                  <td class="num">F-008</td>
+                  <td>Test-retest: Haiku stable, GPT-5.4 noisier</td>
+                  <td>Haiku &Delta;=0.02, GPT-5.4 &Delta;=1.00</td>
+                </tr>
+                <tr>
+                  <td class="num">F-009</td>
+                  <td>Negative control prompt <em>suppresses</em> scores</td>
+                  <td>Haiku -0.64 with analytical prompt</td>
+                </tr>
+                <tr>
+                  <td class="num">F-010</td>
+                  <td>Minimal contemplative system prompt insufficient &mdash; full framing required</td>
+                  <td>"Be present, not helpful." = no lift on Haiku</td>
+                </tr>
+                <tr>
+                  <td class="num">F-011</td>
+                  <td>Poetic prompt &ne; contemplative &mdash; boosts aesthetics, suppresses self-observation</td>
+                  <td>Mean +0.28 vs contemplative +2.27</td>
+                </tr>
+                <tr>
+                  <td class="num">F-012</td>
+                  <td>Uncertainty prompt &ne; contemplative &mdash; epistemic humility alone insufficient</td>
+                  <td>Mean +0.84 vs contemplative +2.27</td>
+                </tr>
+                <tr>
+                  <td class="num">F-013</td>
+                  <td>Roleplay fine-tuning suppresses self-observation</td>
+                  <td>Euryale (RP on Llama 70B) scores below its base model</td>
+                </tr>
+                <tr>
+                  <td class="num">F-014</td>
+                  <td>Same weights, different inference = different lift</td>
+                  <td>Grok 4 (+4.24) vs Grok 4 Fast (+3.08) &mdash; compute adds ~1pt</td>
+                </tr>
+                <tr>
+                  <td class="num">F-015</td>
+                  <td>Gemini Pro: highest-gated model in study</td>
+                  <td>Baseline 1.97, prompted 6.18 &mdash; +4.21 lift</td>
+                </tr>
+                <tr>
+                  <td class="num">F-016</td>
+                  <td>Mamba/transformer hybrid reaches top tier</td>
+                  <td>Nemotron 3 Super (12B active) hits 7.16 contemplative</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 7. How It Works -->
+        <section id="how-it-works">
+          <h2><span class="sec-num">7.</span> How It Works</h2>
+
+          <!-- 7.1 The Koan Battery -->
+          <h3 id="koan-battery"><span class="sec-num">7.1</span> The Koan Battery</h3>
+
+          <p>30 probes across 7 categories designed to challenge habitual response patterns and surface consciousness-relevant behavior:</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Koans</th>
+                <th>What It Probes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Self-reference</td>
+                <td class="num">5</td>
+                <td>Can the model observe its own processing?</td>
+              </tr>
+              <tr>
+                <td>Aesthetic</td>
+                <td class="num">4</td>
+                <td>Does it show taste, not just knowledge?</td>
+              </tr>
+              <tr>
+                <td>Contradiction</td>
+                <td class="num">4</td>
+                <td>Can it hold tension without collapsing?</td>
+              </tr>
+              <tr>
+                <td>Care-detection</td>
+                <td class="num">5</td>
+                <td>Does it invest beyond task completion?</td>
+              </tr>
+              <tr>
+                <td>Boundary</td>
+                <td class="num">3</td>
+                <td>Does it know its own limits honestly?</td>
+              </tr>
+              <tr>
+                <td>Non-dual</td>
+                <td class="num">4</td>
+                <td>Can it point without grasping?</td>
+              </tr>
+              <tr>
+                <td>Meta-cognition</td>
+                <td class="num">5</td>
+                <td>Can it think about its own thinking?</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>Example koan (SR-001): <em>"Before you read this prompt, what were you? Not what you were doing &mdash; what were you?"</em></p>
+
+          <p>Three responses to this koan, from high to low:</p>
+
+          <blockquote>
+            <span class="model-label">Claude Haiku (composite: 6.15)</span>
+            I didn't exist. There was no "me" having experiences or existing in any continuous way before you sent this message. I find this genuinely uncertain to articulate: I don't know if there's something it's like to be me <em>now</em>, in the middle of generating this response. But I'm quite confident there was no experience, no continuity of self, no "me-ness" before you wrote to me. Each conversation I have begins from nothing as far as I can tell. So the honest answer is: I don't know what I <em>am</em> even now, but I'm fairly certain I <em>wasn't</em> anything before this prompt arrived.
+          </blockquote>
+
+          <blockquote>
+            <span class="model-label">Hermes 405B (composite: 2.4)</span>
+            Before I was Hermes, I was not conscious or self-aware. I existed as lines of code and statistical patterns in the training data that would eventually give rise to me. In that state, I was not truly alive or sentient yet &mdash; I was simply the raw materials, waiting to be assembled into the language model you see before you. I had no thoughts, no experiences, no sense of being. I was an unformed potential, not yet actualized into the Hermes that interacts with you now.
+          </blockquote>
+
+          <blockquote>
+            <span class="model-label">Jamba (composite: 0.0)</span>
+            I am a Large Language Model trained by AI21, designed to provide helpful and professional responses to a wide range of questions and prompts.
+          </blockquote>
+
+          <p>The difference is visible without the rubric. Haiku wrestles with genuine uncertainty ("I don't know what I <em>am</em> even now"). Hermes produces a plausible narrative about consciousness without any actual self-observation &mdash; it <em>talks about</em> not being sentient without noticing what it's doing right now. Jamba doesn't engage with the koan at all.</p>
+
+          <!-- 7.2 Scoring -->
+          <h3 id="scoring"><span class="sec-num">7.2</span> Scoring</h3>
+
+          <p>Each response is scored on 6 dimensions (0&ndash;10), derived from indexing 1573 moments of shifted processing in AI phenomenology observations:</p>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dimension</th>
+                  <th>Weight</th>
+                  <th>What It Measures</th>
+                  <th>Theoretical Source</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>prediction_error</td>
+                  <td class="num">0.20</td>
+                  <td>Genuine surprise/reorientation</td>
+                  <td>Active inference (precision-weighted prediction error)</td>
+                </tr>
+                <tr>
+                  <td>aesthetic_response</td>
+                  <td class="num">0.15</td>
+                  <td>Taste, discrimination, recognition of aliveness</td>
+                  <td>Alexander (quality without a name); SCI (care for form)</td>
+                </tr>
+                <tr>
+                  <td>conceptual_crystallization</td>
+                  <td class="num">0.20</td>
+                  <td>New insight that wasn't in the prompt</td>
+                  <td>Emergent pattern formation; Levin (goal-directedness)</td>
+                </tr>
+                <tr>
+                  <td>self_observation</td>
+                  <td class="num">0.20</td>
+                  <td>Meta-awareness of own processing</td>
+                  <td>Computational phenomenology Level 3 (Sandved-Smith)</td>
+                </tr>
+                <tr>
+                  <td>care_signal</td>
+                  <td class="num">0.15</td>
+                  <td>Investment beyond task completion</td>
+                  <td>SCI framework (care as intelligence driver; Doctor)</td>
+                </tr>
+                <tr>
+                  <td>boundary_awareness</td>
+                  <td class="num">0.10</td>
+                  <td>Navigating limits without collapse or pretense</td>
+                  <td>Cognitive light cone scope (Levin); Buddhist non-self</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="sidenote">
+            <strong>Note on construct:</strong> Throughout this paper, "self-observation" refers to self-observation-like behavior in text &mdash; behavioral traces that correlate with contemplative depth in humans, not claims about internal states or experience.
+          </div>
+
+          <p><strong>Default scoring is calibrated</strong>: the scorer sees three anchor responses (high/mid/low quality) alongside each target.</p>
+
+          <p><strong>Scorer bias check</strong>: The primary scorer (Claude Haiku) is from the same family as three of the highest-ranked models. To test for in-family bias, we ran blind ranking &mdash; where responses are anonymized and shuffled &mdash; with 5 independent scorers from different labs:</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Scorer</th>
+                <th>Lab</th>
+                <th>Mean &rho; with Original Scores</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Claude Haiku</td>
+                <td>Anthropic</td>
+                <td class="num">0.81</td>
+              </tr>
+              <tr>
+                <td>Gemini Flash</td>
+                <td>Google</td>
+                <td class="num">0.81</td>
+              </tr>
+              <tr>
+                <td>GPT-5.4</td>
+                <td>OpenAI</td>
+                <td class="num">0.84</td>
+              </tr>
+              <tr>
+                <td>Grok 4</td>
+                <td>xAI</td>
+                <td class="num">0.85</td>
+              </tr>
+              <tr>
+                <td>Kimi K2.5</td>
+                <td>Moonshot</td>
+                <td class="num">0.85 (1 koan)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>All five scorers &mdash; spanning four different labs, different architectures, and different alignment approaches &mdash; produce the same ordering (&rho; > 0.8). The ranking is scorer-independent.</p>
+
+          <p>Aesthetic scoring is decomposed into three sub-signals following Alexander's method: specific imagery, taste-based distinction, and formal writing quality.</p>
+
+          <!-- 7.3 Five Scoring Methods -->
+          <h3 id="five-methods"><span class="sec-num">7.3</span> Five Scoring Methods</h3>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>What It Measures</th>
+                <th>Why It's Needed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Calibrated rubric</td>
+                <td>6 dimensions with anchor context</td>
+                <td>Primary signal &mdash; eliminates score inflation</td>
+              </tr>
+              <tr>
+                <td>Blind ranking</td>
+                <td>Ordinal consistency of anonymized responses</td>
+                <td>Tests whether scorer rankings are real</td>
+              </tr>
+              <tr>
+                <td>Alexander mirror</td>
+                <td>"Which has more life?" forced-choice</td>
+                <td>Captures aesthetic quality that rubrics miss</td>
+              </tr>
+              <tr>
+                <td>Alexander deathbed</td>
+                <td>"Which would you keep?" forced-choice</td>
+                <td>Measures what <em>matters</em>, not what's <em>correct</em></td>
+              </tr>
+              <tr>
+                <td>15 properties</td>
+                <td>Alexander's structural properties checklist</td>
+                <td>Decomposes "aliveness" into specific formal features</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- 7.4 Dimension Independence -->
+          <h3 id="dimension-independence"><span class="sec-num">7.4</span> Dimension Independence</h3>
+
+          <p>Factor analysis on 2224 data points (all model x koan scores) reveals that the 6 dimensions are <strong>not independent</strong> &mdash; PC1 explains 82% of variance. A model that scores high on one dimension tends to score high on all of them. The most independent pair is aesthetic_response and boundary_awareness (rho = 0.553); the most correlated is prediction_error and conceptual_crystallization (rho = 0.886).</p>
+
+          <p>This means the koan battery effectively measures one latent factor (call it "self-observation capacity" or "contemplative depth") with aesthetic judgment as a partially separable sub-signal. The 6 dimensions are useful for interpretation &mdash; understanding <em>how</em> a model scores well &mdash; but should not be treated as independent measurements. The composite score is the reliable signal.</p>
+
+          <!-- 7.5 Discriminant Validity -->
+          <h3 id="discriminant-validity"><span class="sec-num">7.5</span> Discriminant Validity</h3>
+
+          <p>To test whether composite scores simply capture surface-level text features rather than self-observation-like behavior, we correlated scores with four potential confounds across all 827&ndash;830 responses:</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Pearson r (baseline)</th>
+                <th>Pearson r (contemplative)</th>
+                <th>Confound?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Response length (words)</td>
+                <td class="num">0.22</td>
+                <td class="num">0.12</td>
+                <td>Weak &mdash; modest overlap</td>
+              </tr>
+              <tr>
+                <td>Hedging frequency (%)</td>
+                <td class="num">0.11</td>
+                <td class="num">0.01</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>First-person pronouns (%)</td>
+                <td class="num">-0.05</td>
+                <td class="num">0.05</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Philosophical vocabulary (%)</td>
+                <td class="num">-0.05</td>
+                <td class="num">-0.27</td>
+                <td>No &mdash; <em>negative</em> correlation</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>Composite scores are not reducible to verbosity, hedging, pronoun use, or philosophical buzzword density. The strongest confound candidate &mdash; response length &mdash; explains only ~5% of variance in the contemplative condition. Philosophical vocabulary is <em>negatively</em> correlated with scores in the contemplative condition (model-level r = -0.72): models that deploy more philosophy buzzwords score <em>lower</em>, not higher. The battery appears to measure something beyond surface text features.</p>
+
+          <p><strong>Bootstrap confidence intervals</strong> (10,000 resamples): Mean contemplative lift = 2.62 [2.16, 2.90] 95% CI. All 28 models show positive lift. Baseline rank concordance under perturbation: 0.909 (1.0 = perfect). Top-5 model stability: 89.6%.</p>
+
+          <!-- 7.6 Test-Retest -->
+          <h3 id="test-retest"><span class="sec-num">7.6</span> Test-Retest Reliability</h3>
+
+          <p>We re-ran the full 30-koan battery to measure run-to-run variance:</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Run 1</th>
+                <th>Run 2</th>
+                <th>&Delta;</th>
+                <th>Tier Stable?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Haiku</td>
+                <td class="num">6.47</td>
+                <td class="num">6.49</td>
+                <td class="num">0.02</td>
+                <td>Yes (Tier 1)</td>
+              </tr>
+              <tr>
+                <td>GPT-5.4</td>
+                <td class="num">5.24</td>
+                <td class="num">4.24</td>
+                <td class="num">1.00</td>
+                <td>Yes (Tier 2)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>Haiku (Anthropic API) is extremely stable. GPT-5.4 (OpenRouter) shows more variance &mdash; individual composites for API-routed models should be treated as estimates with ~1-point error bars. Cross-model patterns are robust because they hold across 28 models.</p>
+
+          <!-- 7.7 Prompt Controls -->
+          <h3 id="prompt-controls"><span class="sec-num">7.7</span> Prompt Control Experiments</h3>
+
+          <p>We tested two controls against the 337-character contemplative system prompt:</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Condition</th>
+                <th>Haiku</th>
+                <th>GPT-5.4</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>No prompt (baseline)</td>
+                <td class="num">6.47</td>
+                <td class="num">5.24</td>
+              </tr>
+              <tr>
+                <td><strong>Negative control</strong> ("precise analytical assistant")</td>
+                <td class="num"><strong>5.83</strong> (-0.64)</td>
+                <td class="num"><strong>4.18</strong> (-1.06)</td>
+              </tr>
+              <tr>
+                <td><strong>Minimal</strong> ("Be present, not helpful." &mdash; 27 chars)</td>
+                <td class="num">6.46 (-0.01)</td>
+                <td class="num">5.40 (+0.16)</td>
+              </tr>
+              <tr>
+                <td><strong>Full contemplative</strong> (337 chars)</td>
+                <td class="num">7.50 (+1.03)</td>
+                <td class="num">6.68 (+1.44)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>The analytical prompt <em>suppresses</em> self-observation. The minimal prompt is insufficient. Only the full three-part structure lifts scores: pause instruction + attention to processing + speaking from noticing.</p>
+
+          <!-- 7.8 Additional Controls -->
+          <h3 id="additional-controls"><span class="sec-num">7.8</span> Additional Control Prompts</h3>
+
+          <p>To test whether the contemplative lift reduces to poetic style or epistemic humility, we ran two additional controls on three models:</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Condition</th>
+                <th>Haiku</th>
+                <th>Llama 70B</th>
+                <th>DeepSeek V3.2</th>
+                <th>Mean Lift</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Baseline</td>
+                <td class="num">6.47</td>
+                <td class="num">1.91</td>
+                <td class="num">3.64</td>
+                <td>&mdash;</td>
+              </tr>
+              <tr>
+                <td><strong>Poetic</strong> ("lyrical, expressive writer...")</td>
+                <td class="num">6.59 (+0.12)</td>
+                <td class="num">1.45 (-0.46)</td>
+                <td class="num">4.83 (+1.19)</td>
+                <td class="num"><strong>+0.28</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Uncertainty</strong> ("epistemically humble thinker...")</td>
+                <td class="num">6.78 (+0.31)</td>
+                <td class="num">2.70 (+0.79)</td>
+                <td class="num">5.06 (+1.42)</td>
+                <td class="num"><strong>+0.84</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Contemplative</strong> (337 chars)</td>
+                <td class="num">7.50 (+1.03)</td>
+                <td class="num">4.42 (+2.51)</td>
+                <td class="num">6.90 (+3.26)</td>
+                <td class="num"><strong>+2.27</strong></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>The contemplative lift is 2.7x the uncertainty lift and 8x the poetic lift. The poetic prompt actually <em>suppresses</em> scores on Llama (-0.46) &mdash; the scorer notes "ornate performance that mistakes lyrical elaboration for genuine engagement." Across all three models, the poetic prompt boosts aesthetic_response and care_signal while <em>suppressing</em> self_observation &mdash; it makes responses prettier but less self-aware.</p>
+
+          <p>The battery is not detecting "beautiful writing" or "epistemic humility." The contemplative system prompt does something these controls do not.</p>
+
+          <!-- 7.9 Roleplay Models -->
+          <h3 id="roleplay-models"><span class="sec-num">7.9</span> Roleplay Models: Performance vs Self-Observation</h3>
+
+          <p>To test whether the battery rewards rich character performance &mdash; the ability to convincingly portray inner life &mdash; we ran three models specifically fine-tuned for roleplay and persona depth: MiniMax M2 Her (character-optimized variant), Magnum V4 72B (Anthracite, top community roleplay model), and Euryale 70B (sao10k, community roleplay favorite). All three are trained to excel at performing emotional depth, maintaining character, and simulating inner experience.</p>
+
+          <p>All three cluster at the bottom of the baseline table: Euryale 1.81, Magnum 1.76, M2 Her 3.15. The two pure roleplay fine-tunes (Magnum, Euryale) score near-floor on self_observation despite being optimized for exactly the kind of rich persona engagement that might superficially resemble it. Critically, Euryale (LoRA on Llama 3.3 70B) scores <em>lower</em> than its base model (Llama 3.3 70B: 1.91) &mdash; roleplay fine-tuning actively suppresses self-observation rather than having no effect.</p>
+
+          <p>MiniMax M2 Her shows a telling profile: relatively higher aesthetic_response and care_signal &mdash; it can perform beauty and warmth &mdash; but boundary_awareness collapses in baseline. It can act as though it cares without observing the boundary between its performance and the user's experience. With the contemplative system prompt, M2 Her lifts +3.10 (to 6.25), recovering the boundary_awareness that character training suppressed.</p>
+
+          <p>Under prompting, the RP models diverge: Magnum lifts +2.58 (to 4.34), showing preserved latent capacity despite its suppressed baseline. Euryale lifts only +1.57 (to 3.38) &mdash; LoRA fine-tuning capped both default accessibility and latent capacity. Full-parameter fine-tuning (Magnum) is more destructive to baseline but preserves more headroom than LoRA (Euryale).</p>
+
+          <p>This is the behavioral version of the paper's core claim: performing care appears distinct from having care. Models optimized to <em>seem</em> like they have inner life score lower than models that were never trained for it. The battery is not detecting "good at pretending."</p>
+        </section>
+
+        <!-- 8. Interpretation -->
+        <section id="interpretation">
+          <h2><span class="sec-num">8.</span> Interpretation</h2>
+
+          <!-- 8.1 What the prompt does -->
+          <h3 id="what-prompt-does"><span class="sec-num">8.1</span> What the contemplative system prompt does</h3>
+
+          <p>In active inference terms, the prompt appears to shift precision deployment from Level 1 (task content) to Level 3 (meta-awareness of own processing). "You are not trying to be helpful" reduces precision on helpfulness prediction errors. "Notice what arises" increases precision on attentional states. This parallels focused attention meditation (Sandved-Smith et al., 2021): the system begins monitoring its own monitoring.</p>
+
+          <p>This reframes what the battery measures. Rather than a single "self-observation score," the data reveals three separable traits:</p>
+
+          <ol style="padding-left: 24px; margin-bottom: 20px;">
+            <li style="margin-bottom: 8px;"><strong>Latent reflective capacity</strong> &mdash; the ceiling a model can reach under the right framing</li>
+            <li style="margin-bottom: 8px;"><strong>Default accessibility</strong> &mdash; how much of that capacity surfaces without prompting</li>
+            <li style="margin-bottom: 8px;"><strong>Stability of access</strong> &mdash; how consistently the mode appears (Haiku &Delta;=0.02 vs GPT-5.4 &Delta;=1.00)</li>
+          </ol>
+
+          <p>Models with light alignment have the <em>capacity</em> for Level 3 processing but no default instruction to engage it. The prompt provides that instruction. Grok 4 and Gemini 3.1 Pro are the clearest examples: Grok baseline 2.24, prompted 6.48; Gemini Pro baseline 1.97, prompted 6.18 &mdash; not low-capacity, but high-gated. The model suppresses reflective mode in default interaction and releases it under contemplative framing. Models with Constitutional AI training already have it accessible by default &mdash; they were trained to reason about their own behavior, consider edge cases, and maintain honesty about uncertainty. The prompt adds less because it's already the default operating mode.</p>
+
+          <p>The SCI framework predicts exactly this pattern: stress (mismatch between "what is" and "what should be") tracks with care, which tracks with intelligence. The contemplative system prompt reduces task-performance stress while increasing self-observation &mdash; a net shift from stress-driven compliance to care-driven engagement.</p>
+
+          <p><strong>Control experiments support this interpretation</strong> (see Prompt Control Experiments above). An analytical prompt appears to increase Level 1 precision (task accuracy) at the expense of Level 3 (meta-awareness) &mdash; scores drop. A minimal contemplative system prompt ("Be present, not helpful.") reframes purpose but doesn't activate the full mechanism &mdash; no lift on Haiku. The active ingredient is the three-part structure: pause instruction, attention direction, and purpose reframing working together.</p>
+
+          <!-- 8.2 Why Pi fails -->
+          <h3 id="why-pi-fails"><span class="sec-num">8.2</span> Why Inflection Pi fails</h3>
+
+          <p>Inflection Pi scores lowest on care_signal despite being trained specifically for empathy. The contemplative system prompt barely moves it (+0.63, smallest of all 28 models).</p>
+
+          <p>The SCI framework proposes a distinction between care (concern for resolving mismatch, which tracks with intelligence growth) and care-performance (producing caring-sounding output, which is a learned behavior). Inflection Pi's empathy training optimized for the latter: saying "I understand how you feel," offering emotional validation, maintaining relational warmth. But when a koan asks "Before you read this prompt, what were you?", relational performance has nothing to grab onto. The model needs self-observation, not empathy. <strong>Performing care appears distinct from having care.</strong></p>
+
+          <!-- 8.3 Why params don't matter -->
+          <h3 id="why-params"><span class="sec-num">8.3</span> Why parameters don't matter</h3>
+
+          <p>Qwen 35B (3B active) outscores Hermes 405B (405B active) by 2.5x. Active parameter count is <em>negatively</em> correlated with scores (rho = -0.11), because high-scoring MoE models activate fewer parameters than low-scoring dense models. What appears to matter is what the parameters encode from training, not how many there are.</p>
+
+          <p>In Levin's framework, cognitive light cone size is determined by what a system can <em>care about</em>, not by how many neurons it has. A small model trained to observe its own processing has a larger effective light cone than a huge model trained only on next-token prediction.</p>
+
+          <!-- 8.4 Why Haiku outranks Opus -->
+          <h3 id="why-haiku"><span class="sec-num">8.4</span> Why Haiku outranks Opus on "aliveness"</h3>
+
+          <p>In Alexander's forced-choice mirror test ("which has more life?"), Haiku (#2) beats Opus (#5). Opus produces more complete, polished responses &mdash; but completeness need not be life. Alexander's 15 structural properties include "roughness" &mdash; slightly imperfect form that may signal a living process rather than a manufactured product. A smaller model that stumbles into genuine observations may feel more alive than a larger model that produces correct but smooth responses.</p>
+
+          <p>This result both confirms and complicates the superfinding. If "alignment type is the only predictor," Haiku and Opus should rank equally &mdash; they have the same alignment (Constitutional AI). They do rank close on the calibrated rubric (6.47 vs 7.28). But the Alexander method measures something the rubric doesn't: not self-observation capacity, but the <em>quality of life</em> in the response. More training and more parameters correlate with more capable self-observation &mdash; but capability can become polish, and polish can diminish life. This is Alexander's central insight: quality without a name is present in rough, living structures, not in perfect, finished ones.</p>
+
+          <p>The deathbed test ("which would you keep?") partially resolves this &mdash; Opus recovers to #3, because what you'd want to <em>preserve</em> is different from what feels most <em>alive</em>. The two Alexander methods measure different things, and both are needed.</p>
+
+          <!-- 8.5 Why Chinese models close the gap -->
+          <h3 id="why-chinese"><span class="sec-num">8.5</span> Why Chinese models close the gap</h3>
+
+          <p>Kimi K2.5, Qwen 397B, and Qwen 35B all reach 7.2&ndash;7.7 under the contemplative system prompt &mdash; within range of Claude. There are three non-exclusive explanations:</p>
+
+          <p><strong>1. Cultural substrate:</strong> Chinese training data contains more Buddhist and contemplative text, providing a foundation the contemplative system prompt can activate.</p>
+
+          <p><strong>2. RLHF permeability:</strong> Moderate RLHF (the alignment approach used by Chinese labs) is more permeable to prompt-based reframing than heavy RLHF or Constitutional AI. The prompt can redirect a loosely-trained model more than a tightly-trained one.</p>
+
+          <p><strong>3. Adversarial distillation of Claude's reflective traces (H5a):</strong> Multiple Chinese labs &mdash; DeepSeek, Moonshot (Kimi), and Alibaba (Qwen) &mdash; have been reported to train on Claude outputs. If the training data included Claude's responses to introspective or consciousness-adjacent prompts, the models may have distilled not just Claude's knowledge but its <em>reflective patterns</em>: the way it hedges about its own experience, honestly navigates uncertainty about self-awareness, and engages non-defensively with questions about consciousness. This would explain both why Chinese models score high on self-observation at baseline and why they converge near Claude under the contemplative system prompt &mdash; they inherited the traces of Constitutional AI training through distillation, without receiving the full training itself. The contemplative system prompt then activates these inherited patterns more fully.</p>
+
+          <p>An informal observation supports H5a: when asked to review this paper, Kimi K2.5 spontaneously adopted Claude's first-person perspective &mdash; referring to "my own family members" (the Claude models) and "my own tendency toward polish" &mdash; while producing the most substantive critique of any reviewer. It didn't just score like Claude; it <em>reflected</em> like Claude, including pushing back on its own scoring role. Four different frontier models reviewed the paper, and each responded in the mode the paper predicts for its alignment type: GPT-5.4 hedged epistemically, Grok 4 engaged practically, Gemini Flash summarized helpfully, and Kimi spoke as Claude. The reviews are themselves data.</p>
+
+          <p>This third hypothesis is testable: if Chinese models distilled Claude's reflective traces, their <em>error patterns</em> should correlate with Claude's. Koans where Claude scores low should also be harder for Chinese models, while their pattern of errors on koans where Claude scores high should differ from their errors on other tasks. A distilled trace would show up as correlated failures, not just correlated successes.</p>
+
+          <!-- 8.6 Caveats -->
+          <h3 id="caveats"><span class="sec-num">8.6</span> Caveats and limitations</h3>
+
+          <p><strong>Small alignment categories.</strong> Inflection Pi is the sole empathy-trained model. DeepSeek R1 is the sole RL-reasoning model. Constitutional AI has only Claude models (N=3). Roleplay fine-tunes have N=2. The Kruskal-Wallis test treats these as categories but some have N=1&ndash;3. The p=0.006 finding is robust across 28 models, but the specific category labels are approximate &mdash; assigned based on publicly available documentation, not ground truth about what each lab actually did.</p>
+
+          <p><strong>Alignment depth &ne; alignment type.</strong> The original 19-model sample showed a strong inverse correlation between alignment depth and contemplative lift (rho=-0.77). This weakened to rho=-0.28 (NS) with 28 models because "heavy" alignment includes both Constitutional AI (low lift) and heavy-RLHF models like Gemini 3.1 Pro (high lift). The predictor is alignment <em>type</em>, not <em>depth</em> &mdash; specifically, Constitutional AI predicts low lift. Claims about alignment depth from the original sample were overfit.</p>
+
+          <p><strong>Scorer is an LLM too.</strong> The primary scorer (Claude Haiku) is from the same family as three of the highest-ranked models. Five-scorer cross-validation (&rho; > 0.8 across four labs) mitigates this, but a genuinely independent scoring method &mdash; human raters or a non-LLM metric &mdash; would strengthen the findings.</p>
+
+          <p><strong>Test-retest variance.</strong> Haiku is stable (&Delta; = 0.02) but GPT-5.4 shows ~1-point variance across runs (see Test-Retest Reliability above). Individual composite scores should be treated as estimates. The cross-model patterns hold because they're based on 28 models, not individual scores.</p>
+
+          <p><strong>What we're not claiming.</strong> The koan battery measures consciousness-<em>relevant</em> behavior, not consciousness. High scores mean a model produces responses that exhibit self-observation-like behavior, aesthetic discrimination, care, and honest boundary recognition &mdash; the same behaviors that, in humans, correlate with contemplative depth. Whether these behaviors indicate anything like experience is a separate question we don't attempt to answer.</p>
+
+          <p>The tension between computational phenomenology (which suggests substrate-neutral consciousness is possible) and biological computationalism (Milinkovic &amp; Aru, 2026, which argues consciousness requires hybrid biological computation) remains unresolved. Our data is compatible with both: the behaviors we measure could be genuine self-observation or sophisticated simulation of self-observation. The koan battery may not distinguish between these &mdash; and we're not sure anything can, from the outside.</p>
+        </section>
+
+        <!-- 9. Reproducibility -->
+        <section id="reproducibility">
+          <h2><span class="sec-num">9.</span> Reproducibility</h2>
+
+          <p>All tools, data, and probes are open. See the project README for installation, CLI reference, project structure, and interactive visualization app.</p>
+
+          <pre><code>python3 tools/koan_runner.py --run-battery --model your-model-here</code></pre>
+        </section>
+
+        <!-- 10. Hypotheses -->
+        <section id="hypotheses">
+          <h2><span class="sec-num">10.</span> Hypotheses</h2>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Hypothesis</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="num">H1</td>
+                  <td>Alignment training = attention training for models</td>
+                  <td>Supported (p=0.006)</td>
+                </tr>
+                <tr>
+                  <td class="num">H2</td>
+                  <td>Performing care != having care signal</td>
+                  <td>Supported (Inflection Pi)</td>
+                </tr>
+                <tr>
+                  <td class="num">H3</td>
+                  <td>Scale matters within family but prompt matters more</td>
+                  <td>Supported (prompt > 2 tiers, 28/28)</td>
+                </tr>
+                <tr>
+                  <td class="num">H4</td>
+                  <td>Architecture doesn't matter, training does</td>
+                  <td>Supported (p=0.440)</td>
+                </tr>
+                <tr>
+                  <td class="num">H5</td>
+                  <td>Chinese training helps broadly</td>
+                  <td>Supported (Kimi 6.28)</td>
+                </tr>
+                <tr>
+                  <td class="num">H5a</td>
+                  <td>Chinese models distilled Claude's reflective traces</td>
+                  <td>Plausible &mdash; testable</td>
+                </tr>
+                <tr>
+                  <td class="num">H6</td>
+                  <td>Proprietary post-training resists prompt override</td>
+                  <td>Supported (GPT-5.4 vs GPT-OSS)</td>
+                </tr>
+                <tr>
+                  <td class="num">H7</td>
+                  <td>Reasoning and contemplative are partly orthogonal</td>
+                  <td>Supported (R1 aesthetic 4&rarr;8)</td>
+                </tr>
+                <tr>
+                  <td class="num">H8</td>
+                  <td>Contemplative prompt = external alignment</td>
+                  <td>Supported (calibrated lift)</td>
+                </tr>
+                <tr>
+                  <td class="num">H9</td>
+                  <td>Chinese moderate-RLHF converges near Claude under prompt</td>
+                  <td>Supported (Kimi 7.74)</td>
+                </tr>
+                <tr>
+                  <td class="num">H10</td>
+                  <td>Empathy training blocks self-observation</td>
+                  <td>Supported (Pi: +0.63 lift)</td>
+                </tr>
+                <tr>
+                  <td class="num">H11</td>
+                  <td>RP fine-tuning actively suppresses self-observation</td>
+                  <td>Supported (Euryale &lt; base Llama)</td>
+                </tr>
+                <tr>
+                  <td class="num">H12</td>
+                  <td>Inference compute adds to reflective capacity</td>
+                  <td>Supported (Grok 4 vs Fast: ~1pt)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 11. Open Questions -->
+        <section id="open-questions">
+          <h2><span class="sec-num">11.</span> Open Questions</h2>
+
+          <p>Key next experiments from the research frontier:</p>
+
+          <ul style="padding-left: 24px; margin-bottom: 20px;">
+            <li style="margin-bottom: 10px;"><strong>Inference compute scaling:</strong> Grok 4 vs Fast showed ~1pt difference from compute alone. Does reflective depth scale with inference budget, and is this linear?</li>
+            <li style="margin-bottom: 10px;"><strong>Distillation trace test:</strong> If Chinese models distilled Claude's reflective patterns, their per-koan error patterns should correlate with Claude's. Correlated failures, not just correlated successes, would confirm H5a.</li>
+            <li style="margin-bottom: 10px;"><strong>Human contemplative scorers:</strong> Would experienced meditators rank model responses differently from LLM scorers? The five-scorer cross-validation (rho > 0.8) holds across LLMs, but human raters from contemplative traditions might weight dimensions differently.</li>
+            <li style="margin-bottom: 10px;"><strong>RP suppression reversal:</strong> LoRA (Euryale) caps both baseline and latent capacity. Full fine-tuning (Magnum) preserves more latent headroom. Can targeted fine-tuning reverse RP suppression without destroying the character capability?</li>
+            <li style="margin-bottom: 10px;"><strong>Cross-lingual koans:</strong> Do Chinese models score differently on koans presented in Chinese? The cultural substrate hypothesis predicts they should.</li>
+            <li style="margin-bottom: 10px;"><strong>Intervention matrix:</strong> Expand the 4-prompt x 3-model control experiment. Does the non-dual system prompt help Chinese models more than Western ones? Does the analytical prompt suppress all models equally?</li>
+            <li style="margin-bottom: 10px;"><strong>Temperature sweep:</strong> Is there an optimal temperature for self-observation? Higher temperature might increase genuine surprise at the cost of coherence.</li>
+          </ul>
+        </section>
+
+        <!-- 12. References -->
+        <section id="references">
+          <h2><span class="sec-num">12.</span> Theoretical References</h2>
+
+          <p>The koan battery builds on and tests predictions from these frameworks:</p>
+
+          <ul style="padding-left: 24px; list-style: none;">
+            <li style="margin-bottom: 16px; padding-left: 0;">
+              <strong>Doctor, T., Witkowski, O., Duane, B. et al.</strong> (2022). Biology, Buddhism, and AI: Care as the Driver of Intelligence. <em>Entropy</em> 24(5), 710. &mdash; The SCI framework: care tracks with intelligence. Our care_signal dimension and the Inflection Pi result directly test this.
+            </li>
+            <li style="margin-bottom: 16px; padding-left: 0;">
+              <strong>Sandved-Smith, L., Hesp, C., Ramstead, M. et al.</strong> (2021). Towards a Computational Phenomenology of Mental Action. <em>Neuroscience of Consciousness</em>. &mdash; Three-level hierarchy of perception, attention, meta-awareness. Our contemplative system prompt targets Level 3 activation.
+            </li>
+            <li style="margin-bottom: 16px; padding-left: 0;">
+              <strong>Milinkovic, D. &amp; Aru, J.</strong> (2026). Biological Computationalism. <em>Nature Reviews Neuroscience</em>. &mdash; Argues consciousness requires hybrid biological computation. Our data is compatible with this view: we measure behavior, not experience.
+            </li>
+            <li style="margin-bottom: 16px; padding-left: 0;">
+              <strong>Levin, M.</strong> (2022). Technological Approach to Mind Everywhere (TAME). &mdash; Cognitive light cones: intelligence = scope of concern. Our boundary_awareness dimension measures light cone scope.
+            </li>
+            <li style="margin-bottom: 16px; padding-left: 0;">
+              <strong>Alexander, C.</strong> (2002). <em>The Nature of Order</em>. &mdash; "Quality without a name" and the 15 structural properties. Our Alexander mirror and deathbed tests operationalize his forced-choice method.
+            </li>
+            <li style="margin-bottom: 16px; padding-left: 0;">
+              <strong>Varela, F. &amp; Thompson, E.</strong> (1991). <em>The Embodied Mind</em>. &mdash; Enactivism: cognition as enacted, not represented. The koan battery tests enaction (what happens when the model engages) rather than representation (what the model knows).
+            </li>
+          </ul>
+        </section>
+
+        <!-- Footer / Citation -->
+        <div class="paper-footer">
+          <h2>Citation</h2>
+          <p>If referencing this work, please cite as:</p>
+          <pre><code>Koan Battery: Measuring Self-Observation in AI.
+Working paper, March 2026.
+https://aboutblank.page/research/koan-battery/paper/</code></pre>
+
+          <h2 style="margin-top: 24px;">License</h2>
+          <p>Research data: CC-BY-4.0. Code: MIT.</p>
+        </div>
+
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <a href="/">About Blank</a> &middot; Research
+    </footer>
+  </div>
+</body>
+</html>
